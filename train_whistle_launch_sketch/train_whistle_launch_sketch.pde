@@ -3,6 +3,11 @@
 //import the sound library
 import processing.sound.*;
 
+float timeLength = 60; // the number to count up to
+float timerValue = 0; //count of the current timer
+
+SoundFile ding;
+
 Train train;
 
 //declare a SoundFile
@@ -14,12 +19,29 @@ void setup() {
   whistle = new SoundFile(this, "train-whistle.wav");
 
   train = new Train(random(100, 300), random(0.5, 2));
+  
+  ding = new SoundFile(this, "pling.wav");
 }
 
 void draw() {
   background(255);
 
   train.update();
+  
+  IncrementTimer();
+}
+
+void IncrementTimer(){
+  timerValue += 1;
+  
+  //has timer reached the appropriate time
+  if(timerValue >= timeLength){
+    //time is up
+    timerValue = 0;
+    
+    ding.play();
+    background(random(255),random(255),random(255));
+  }
 }
 
 void keyPressed(){
